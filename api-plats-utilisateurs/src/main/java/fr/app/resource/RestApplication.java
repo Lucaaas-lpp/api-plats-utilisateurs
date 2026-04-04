@@ -1,4 +1,4 @@
-package fr.app;
+package fr.app.resource;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Disposes;
@@ -8,6 +8,11 @@ import jakarta.ws.rs.core.Application;
 
 import java.io.InputStream;
 import java.util.Properties;
+
+import fr.app.repository.PlatRepositoryInterface;
+import fr.app.repository.PlatRepositoryMariadb;
+import fr.app.repository.UtilisateurRepositoryInterface;
+import fr.app.repository.UtilisateurRepositoryMariadb;
 
 /**
  * Configure le chemin de base pour toutes les ressources REST.
@@ -40,6 +45,31 @@ public class RestApplication extends Application {
         }
         
         return db;
+    }
+
+    @Produces
+    private UtilisateurRepositoryInterface openUserDbConnection(){
+        UtilisateurRepositoryMariadb db = null;
+        Properties props = new Properties();
+
+        try {
+            InputStream input = getClass().getClassLoader().getResourceAsStream("db.properties");
+            if (input != null) {
+                props.load(input);
+                db = new UtilisateurRepositoryMariadb(
+                    props.getProperty("db.url"), 
+                    props.getProperty("db.user"), 
+                    props.getProperty("db.password")
+                );
+            }
+        } catch (Exception e){
+            System.err.println("Erreur de connexion Utilisateurs : " + e.getMessage());
+        }
+        return db;
+    }
+
+    private void closeUserDbConnection(@Disposes UtilisateurRepositoryInterface userRepo ) {
+        if(userRepo != null) userRepo.close();
     }
 
     /**

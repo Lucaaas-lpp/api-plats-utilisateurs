@@ -1,6 +1,8 @@
-package fr.app;
+package fr.app.repository;
 
 import java.util.*;
+
+import fr.app.model.Plat;
 
 /**
  * Interface d'accès aux données des plats.

@@ -1,8 +1,11 @@
-package fr.app;
+package fr.app.service;
 
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
 import java.util.ArrayList;
+
+import fr.app.model.Plat;
+import fr.app.repository.PlatRepositoryInterface;
 
 /**
  * Classe utilisé pour récupérer les informations nécessaires à la ressource.
@@ -85,6 +88,6 @@ public class PlatService {
      * @return
      */
     public boolean updatePlat(int id, Plat plat) {
-        return platRepo.updatePlat(id, plat.name, plat.description, plat.price);
+        return platRepo.updatePlat(id, plat.getName(), plat.getDescription(), plat.getPrice());
     }
 }

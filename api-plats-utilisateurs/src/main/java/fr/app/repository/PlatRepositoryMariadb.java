@@ -1,8 +1,10 @@
-package fr.app;
+package fr.app.repository;
 
 import java.io.Closeable;
 import java.sql.*;
 import java.util.ArrayList;
+
+import fr.app.model.Plat;
 
 /**
  * Classe permettant d'accéder aux plats stockés dans une base de données Mariadb.

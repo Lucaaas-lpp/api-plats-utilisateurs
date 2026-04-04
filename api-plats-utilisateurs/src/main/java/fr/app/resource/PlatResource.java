@@ -1,5 +1,8 @@
-package fr.app;
+package fr.app.resource;
 
+import fr.app.model.Plat;
+import fr.app.repository.PlatRepositoryInterface;
+import fr.app.service.PlatService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;

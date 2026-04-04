@@ -1,4 +1,4 @@
-package fr.app;
+package fr.app.model;
 
 /**
  * Classe représentant un plat.
