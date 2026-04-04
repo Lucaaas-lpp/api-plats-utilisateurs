@@ -1,0 +1,22 @@
+# Fichiers compilés générés par Maven
+target/
+*.class
+
+# Fichiers de configuration des IDE (IntelliJ, VS Code, Eclipse)
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Fichiers systèmes (Windows / macOS)
+.DS_Store
+Thumbs.db
+
+# Fichiers de logs
+*.log
+
+# Fichiers de configuration secrets
+src/main/resources/db.properties
+api-plats-utilisateurs/src/main/resources/db.properties
