@@ -79,7 +79,7 @@ public class UtilisateurResource {
         if (!service.createUtilisateur(utilisateur)) {
             throw new InternalServerErrorException(); 
         } else {
-            return Response.ok("created").build();
+            return Response.status(Response.Status.CREATED).build();
         }
     }
 
@@ -94,7 +94,7 @@ public class UtilisateurResource {
         if (!service.deleteUtilisateur(id)) {
             throw new NotFoundException();
         } else {
-            return Response.ok("deleted").build();
+            return Response.noContent().build();
         }
     }
 

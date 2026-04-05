@@ -1,5 +1,7 @@
 package fr.app.model;
 
+import jakarta.json.bind.annotation.JsonbProperty;
+
 /**
  * Classe représentant un plat.
  */
@@ -9,12 +11,14 @@ public class Plat {
     protected int id;
 
     /** Nom du plat */
+    @JsonbProperty("nom")
     protected String name;
 
     /** Description du plat */
     protected String description;
 
     /** Prix du plat */
+    @JsonbProperty("prix")
     protected float price;
 
     /**

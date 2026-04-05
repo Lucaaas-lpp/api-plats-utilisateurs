@@ -68,7 +68,7 @@ public class PlatResource {
             throw new NotFoundException();
         }
 
-        return service.getPlatJSON(id);
+        return result;
     }
 
     /**
@@ -82,7 +82,7 @@ public class PlatResource {
         if (!service.createPlat(plat)) {
             throw new InternalServerErrorException(); 
         } else {
-            return Response.ok("created").build();
+            return Response.status(Response.Status.CREATED).build();
         }
     }
 
@@ -97,7 +97,7 @@ public class PlatResource {
         if (!service.deletePlat(id)) {
             throw new NotFoundException();
         } else {
-            return Response.ok("deleted").build();
+            return Response.noContent().build();
         }
     }
 
